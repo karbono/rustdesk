@@ -12,11 +12,11 @@ homelab server baked in, and publishes them in the `custom` release.
   never point at assets from an older run. `python3 .github/tests/test_custom_workflows.py` checks these rules.
 - After the build, `fixed-name-downloads` copies the newest files to names that never change
   (`rustdesk-soporte.exe`, `rustdesk-soporte.msi`, `rustdesk-soporte.apk`) and checks that the
-  APK really contains the homelab server. `https://dl.karbono.es/win` and `/android` redirect to those.
+  APK really contains the homelab server. `https://app.karbono.es/win` and `/android` redirect to those.
   Run the workflow with `only_links` ticked to refresh them without building (about a minute).
 - Android signing: with the secrets `ANDROID_SIGNING_KEY` (base64 keystore), `ANDROID_ALIAS`,
   `ANDROID_KEY_STORE_PASSWORD` and `ANDROID_KEY_PASSWORD` every build is signed with the same key, so a new APK
   installs over the old one. Without them each build gets a throwaway debug key and Android refuses the update.
 - The Windows exe is not code-signed: SmartScreen shows "unknown publisher" (More info → Run anyway).
 - Built: Windows x64, Android, and Linux x86_64 (deb, rpm, Arch package, AppImage). The AppImage is the one behind
-  `https://dl.karbono.es/linux`. Everything else (macOS, iOS, ARM, web) is switched off. The nightly schedule is off.
+  `https://app.karbono.es/linux`. Everything else (macOS, iOS, ARM, web) is switched off. The nightly schedule is off.

@@ -26,7 +26,7 @@ jobs:
   #   https://github.com/<repo>/releases/download/custom/rustdesk-soporte.msi
   #   https://github.com/<repo>/releases/download/custom/rustdesk-soporte.apk
   #   https://github.com/<repo>/releases/download/custom/rustdesk-soporte.AppImage  (and .deb, .rpm, -suse.rpm)
-  # dl.karbono.es/win and /android redirect to those.
+  # app.karbono.es/win and /android redirect to those.
   fixed-name-downloads:
     name: Publish fixed-name downloads
     needs: [run-build]
