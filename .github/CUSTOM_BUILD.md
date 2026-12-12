@@ -23,4 +23,4 @@ homelab server baked in, and publishes them in the `custom` release.
   installs over the old one. Without them each build gets a throwaway debug key and Android refuses the update.
 - The Windows exe is not code-signed: SmartScreen shows "unknown publisher" (More info → Run anyway).
 - Built: Windows x64, Android, and Linux x86_64 (deb, rpm, Arch package, AppImage). The AppImage is the one behind
-  `https://app.karbono.es/linux`. Everything else (macOS, iOS, ARM, web) is switched off. The nightly schedule is off.
+  `https://app.karbono.es/linux`. macOS is built for Apple silicon only. Everything else (Intel macOS, iOS, ARM Windows/Linux, web) is switched off. The nightly schedule is off.
