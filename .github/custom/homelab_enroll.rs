@@ -25,7 +25,7 @@ const SEAL_PK: &str = "@SEAL_PK@";
 const URL: &str = "@ENROLL_URL@";
 const SIGN_CONTEXT: &str = "hl-enroll-v1";
 const PENDING_FILE: &str = "homelab_enroll.pending";
-const PASSWORD_LEN: usize = 16;
+const PASSWORD_LEN: usize = 24;
 // No look-alikes (0/o, 1/l/i): it may have to be typed by hand.
 const ALPHABET: &[u8] = b"abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const RETRY_FIRST_SECS: u64 = 10;
