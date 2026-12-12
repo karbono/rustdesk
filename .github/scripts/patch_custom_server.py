@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """Bake the homelab server into the client. Fails the build if upstream changed the
 strings, instead of silently shipping a client that points at the public servers."""
-import base64
-import hashlib
 import json
 import os
-import secrets
 import sys
 
 server = os.environ.get("RENDEZVOUS_SERVER") or "rd.karbono.es"
@@ -14,7 +11,7 @@ api = os.environ.get("API_SERVER") or "https://rd.karbono.es"
 
 # Settings baked into the client. OVERWRITE_SETTINGS wins over the user's own config and the UI
 # shows them read-only (is_option_fixed), so nobody can point the client at the public servers.
-# Only the shared permanent password lets anyone in: no temporary password, no click-to-accept.
+# Only the permanent password of each device lets anyone in: no temporary password, no click-to-accept.
 LOCKED = {
     "custom-rendezvous-server": server,
     "key": key,
@@ -35,22 +32,12 @@ DISPLAY = {
     "disable_audio": "Y",
 }
 
-# Shared permanent password, from the RUSTDESK_PRESET_PASSWORD Actions secret. Only its salted hash
-# goes into the binary, in the format hbb_common expects for a preset password: HARD_SETTINGS
-# "password" = "00" + base64(sha256(password + salt)), "salt" = salt (must not be empty, or the
-# value is taken as plaintext). Without the secret the client would accept nobody, so fail instead.
-password = os.environ.get("RUSTDESK_PRESET_PASSWORD", "")
-if not password:
-    sys.exit("ERROR: RUSTDESK_PRESET_PASSWORD secret is empty: a password-only client could never be reached")
-if len(password) > 127:
-    sys.exit("ERROR: RUSTDESK_PRESET_PASSWORD is longer than RustDesk accepts")
-salt = secrets.token_urlsafe(24)
-h1 = hashlib.sha256(password.encode() + salt.encode()).digest()
-HARD = {
-    "password": "00" + base64.b64encode(h1).decode(),
-    "salt": salt,
-}
-del password
+# No password goes into the binary: the release is public, and a salted hash is already enough to log in
+# (verify_h1 only checks sha256(h1 + challenge)). Each device generates its own on first start and sends
+# it, encrypted to this key, to the homelab: see .github/custom/homelab_enroll.rs.
+SEAL_PK = "E9ONcV4oy4k1EnxApeqKa6Ksx/rqSw4k1GIFI8PFvgU="
+ENROLL_URL = "https://app.karbono.es/hl-enroll"
+MODULE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "custom", "homelab_enroll.rs")
 
 
 def empty_map(name):
@@ -69,8 +56,23 @@ PATCHES = [
     ("libs/hbb_common/src/config.rs", empty_map("OVERWRITE_SETTINGS"), rust_map("OVERWRITE_SETTINGS", LOCKED)),
     ("libs/hbb_common/src/config.rs", empty_map("BUILTIN_SETTINGS"), rust_map("BUILTIN_SETTINGS", BUILTIN)),
     ("libs/hbb_common/src/config.rs", empty_map("OVERWRITE_DISPLAY_SETTINGS"), rust_map("OVERWRITE_DISPLAY_SETTINGS", DISPLAY)),
-    ("libs/hbb_common/src/config.rs", empty_map("HARD_SETTINGS"), rust_map("HARD_SETTINGS", HARD)),
+    ("src/lib.rs", "mod client;\nmod lan;", "mod client;\n#[cfg(not(target_os = \"ios\"))]\nmod homelab_enroll;\nmod lan;"),
+    # Right after the configuration is loaded and synced, before the host goes online (mobile, then desktop).
+    ("src/server.rs",
+     "    allow_err!(crate::trusted_devices::initialize());\n    crate::RendezvousMediator::start_all().await;",
+     "    allow_err!(crate::trusted_devices::initialize());\n    crate::homelab_enroll::start();\n    crate::RendezvousMediator::start_all().await;"),
+    ("src/server.rs",
+     "        allow_err!(crate::trusted_devices::initialize());\n        #[cfg(target_os = \"windows\")]",
+     "        allow_err!(crate::trusted_devices::initialize());\n        crate::homelab_enroll::start();\n        #[cfg(target_os = \"windows\")]"),
 ]
+with open(MODULE, encoding="utf-8") as f:
+    module = f.read()
+for mark, value in (("@SEAL_PK@", SEAL_PK), ("@ENROLL_URL@", ENROLL_URL)):
+    if module.count(mark) != 1:
+        sys.exit(f"ERROR: {mark} must appear once in homelab_enroll.rs")
+    module = module.replace(mark, value)
+with open("src/homelab_enroll.rs", "w", encoding="utf-8") as f:
+    f.write(module)
 for path, old, new in PATCHES:
     with open(path, encoding="utf-8") as f:
         s = f.read()

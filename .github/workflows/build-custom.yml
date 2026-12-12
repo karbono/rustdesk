@@ -7,6 +7,10 @@ on:
         description: "Skip the build: only refresh the fixed-name downloads from what the release already has"
         type: boolean
         default: false
+      test_build:
+        description: "Upload to the draft release custom-test (create it first) and leave the public links alone"
+        type: boolean
+        default: false
 
 permissions: write-all
 
@@ -17,7 +21,7 @@ jobs:
     secrets: inherit
     with:
       upload-artifact: true
-      upload-tag: "custom"
+      upload-tag: ${{ inputs.test_build && 'custom-test' || 'custom' }}
       custom-client: true
 
   # The build names its files after the version (rustdesk-1.5.3-x86_64.exe), so a short link
@@ -30,7 +34,7 @@ jobs:
   fixed-name-downloads:
     name: Publish fixed-name downloads
     needs: [run-build]
-    if: ${{ always() && (needs.run-build.result == 'success' || needs.run-build.result == 'skipped') }}
+    if: ${{ always() && !inputs.test_build && (needs.run-build.result == 'success' || needs.run-build.result == 'skipped') }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -70,7 +74,7 @@ jobs:
           # reach the short links. hide-server-settings only ends up in the Rust library through
           # patch_custom_server.py, so it marks that the settings lock was baked in.
           check_lib() {
-            if ! grep -aq 'rd.karbono.es' "$1" || grep -aq 'rs-ny.rustdesk.com' "$1" || ! grep -aq 'hide-server-settings' "$1"; then
+            if ! grep -aq 'rd.karbono.es' "$1" || grep -aq 'rs-ny.rustdesk.com' "$1" || ! grep -aq 'hide-server-settings' "$1" || ! grep -aq 'app.karbono.es/hl-enroll' "$1"; then
               echo "::error::$2 was not built with the homelab server and locked settings"; exit 1
             fi
           }

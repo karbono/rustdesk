@@ -72,6 +72,24 @@ class CustomClientGate(unittest.TestCase):
                     self.assertIs(value, False, f"{name}:{job_name}")
 
 
+class NoSharedPassword(unittest.TestCase):
+    def test_nothing_bakes_a_password(self):
+        for folder in (WF, os.path.join(ROOT, ".github", "scripts")):
+            for name in os.listdir(folder):
+                path = os.path.join(folder, name)
+                if os.path.isfile(path):
+                    with open(path, encoding="utf-8") as f:
+                        text = f.read()
+                    self.assertNotIn("PRESET_PASSWORD", text, name)
+                    self.assertNotIn('rust_map("HARD_SETTINGS"', text, name)
+
+    def test_test_build_never_publishes(self):
+        for job, step in steps(load("flutter-build.yml")):
+            if "action-gh-release" in str(step.get("uses", "")):
+                self.assertIn("-test", str(step["with"].get("draft", "")), f"{job}: {step.get('name')}")
+        self.assertIn("!inputs.test_build", load("build-custom.yml")["jobs"]["fixed-name-downloads"]["if"])
+
+
 class ReleaseUploadIsFatal(unittest.TestCase):
     def test_no_continue_on_error_on_release_upload(self):
         for name in ("flutter-build.yml", "build-custom.yml"):
@@ -84,7 +102,7 @@ class ReleaseUploadIsFatal(unittest.TestCase):
 class ApkAbiCheck(unittest.TestCase):
     """Runs the real fixed-name-downloads script against fake release assets with a stub gh."""
 
-    GOOD = b"rd.karbono.es hide-server-settings"
+    GOOD = b"rd.karbono.es hide-server-settings app.karbono.es/hl-enroll"
     BAD = b"rs-ny.rustdesk.com"
 
     def run_script(self, libs, tmp=None, dmg_libs=None):
