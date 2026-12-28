@@ -76,18 +76,18 @@ class BrandingPatchTests(unittest.TestCase):
             self.assertTrue((work / "flutter/lib/common/widgets/karbono_banner.dart").is_file())
             # Visible labels changed while internal names stay rustdesk
             desktop = (work / "res/rustdesk.desktop").read_text(encoding="utf-8")
-            self.assertIn("Name=Karbono Remoto", desktop)
+            self.assertIn("Name=RustDesk", desktop)
             self.assertIn("Exec=rustdesk %u", desktop)
             self.assertIn("Icon=rustdesk", desktop)
             self.assertIn("StartupWMClass=rustdesk", desktop)
 
             rc_txt = (work / "flutter/windows/runner/Runner.rc").read_text(encoding="utf-8")
-            self.assertIn('"ProductName", "Karbono Remoto"', rc_txt)
+            self.assertIn('"ProductName", "RustDesk"', rc_txt)
             self.assertIn('"InternalName", "rustdesk"', rc_txt)
             self.assertIn('"OriginalFilename", "rustdesk.exe"', rc_txt)
 
             manifest = (work / "flutter/android/app/src/main/AndroidManifest.xml").read_text(encoding="utf-8")
-            self.assertIn('android:label="Karbono Remoto"', manifest)
+            self.assertIn('android:label="RustDesk"', manifest)
 
             common = (work / "flutter/lib/common.dart").read_text(encoding="utf-8")
             self.assertIn("Color(0xFF1D4ED8)", common)

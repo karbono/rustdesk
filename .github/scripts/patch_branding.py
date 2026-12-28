@@ -17,24 +17,13 @@ BANNER_SRC = os.path.join(CUSTOM_DIR, "karbono_banner.dart")
 BANNER_DST = os.path.join("flutter", "lib", "common", "widgets", "karbono_banner.dart")
 
 TEXT_PATCHES = [
-    # Linux desktop launcher (keep Exec/Icon/StartupWMClass as rustdesk)
+    # Linux desktop launcher comment only (keep app Name=RustDesk)
     (
         "res/rustdesk.desktop",
-        "Name=RustDesk\nGenericName=Remote Desktop\nComment=Remote Desktop",
-        "Name=Karbono Remoto\nGenericName=Soporte Remoto Karbono\nComment=Cliente oficial de Karbono (rd.karbono.es)",
+        "Comment=Remote Desktop",
+        "Comment=Cliente oficial de Karbono (rd.karbono.es)",
     ),
-    # Android visible labels
-    (
-        "flutter/android/app/src/main/AndroidManifest.xml",
-        'android:label="RustDesk"',
-        'android:label="Karbono Remoto"',
-    ),
-    (
-        "flutter/android/app/src/main/AndroidManifest.xml",
-        'android:label="RustDesk Input"',
-        'android:label="Karbono Remoto Input"',
-    ),
-    # Windows exe metadata (keep InternalName and OriginalFilename as rustdesk)
+    # Windows exe metadata (keep ProductName/InternalName/OriginalFilename as RustDesk)
     (
         "flutter/windows/runner/Runner.rc",
         'VALUE "CompanyName", "Purslane Tech Pte. Ltd." "\\0"',
@@ -43,48 +32,13 @@ TEXT_PATCHES = [
     (
         "flutter/windows/runner/Runner.rc",
         'VALUE "FileDescription", "RustDesk Remote Desktop" "\\0"',
-        'VALUE "FileDescription", "Karbono Remoto (Soporte Oficial)" "\\0"',
+        'VALUE "FileDescription", "RustDesk (Cliente oficial Karbono)" "\\0"',
     ),
-    (
-        "flutter/windows/runner/Runner.rc",
-        'VALUE "ProductName", "RustDesk" "\\0"',
-        'VALUE "ProductName", "Karbono Remoto" "\\0"',
-    ),
-    # Windows MSI visible labels (keep Service_DisplayName and binary refs safe)
+    # Windows MSI comment (keep app Name/Product as RustDesk)
     (
         "res/msi/Package/Language/Package.en-us.wxl",
         '<String Id="AR_Comment" Value="RustDesk" />',
-        '<String Id="AR_Comment" Value="Karbono Remoto (Cliente oficial)" />',
-    ),
-    (
-        "res/msi/Package/Language/Package.en-us.wxl",
-        '<String Id="F_App" Value="RustDesk" />',
-        '<String Id="F_App" Value="Karbono Remoto" />',
-    ),
-    (
-        "res/msi/Package/Language/Package.en-us.wxl",
-        '<String Id="F_App_Desc" Value="RustDesk - Main programs installations." />',
-        '<String Id="F_App_Desc" Value="Karbono Remoto - Instalacion principal." />',
-    ),
-    (
-        "res/msi/Package/Language/Package.en-us.wxl",
-        '<String Id="SC_Client" Value="RustDesk" />',
-        '<String Id="SC_Client" Value="Karbono Remoto" />',
-    ),
-    (
-        "res/msi/Package/Language/Package.en-us.wxl",
-        '<String Id="SC_Client_Desc" Value="Start RustDesk." />',
-        '<String Id="SC_Client_Desc" Value="Abrir Karbono Remoto." />',
-    ),
-    (
-        "res/msi/Package/Language/Package.en-us.wxl",
-        '<String Id="SC_Client_Tray" Value="RustDesk Tray" />',
-        '<String Id="SC_Client_Tray" Value="Karbono Remoto Tray" />',
-    ),
-    (
-        "res/msi/Package/Language/Package.en-us.wxl",
-        '<String Id="SC_Uninstall" Value="Uninstall RustDesk" />',
-        '<String Id="SC_Uninstall" Value="Desinstalar Karbono Remoto" />',
+        '<String Id="AR_Comment" Value="RustDesk (Cliente oficial Karbono)" />',
     ),
     # Karbono palette in Flutter MyTheme (light + dark slate/cobalt/mint)
     (
@@ -173,7 +127,7 @@ TEXT_PATCHES = [
     (
         "flutter/lib/desktop/pages/desktop_setting_page.dart",
         "        child: _Card(title: translate('About RustDesk'), children: [\n          Column(\n            crossAxisAlignment: CrossAxisAlignment.start,\n            children: [",
-        "        child: _Card(title: 'Acerca de Karbono Remoto', children: [\n          Column(\n            crossAxisAlignment: CrossAxisAlignment.start,\n            children: [\n              const KarbonoBanner(compact: false),",
+        "        child: _Card(title: translate('About RustDesk'), children: [\n          Column(\n            crossAxisAlignment: CrossAxisAlignment.start,\n            children: [\n              const KarbonoBanner(compact: false),",
     ),
 ]
 
