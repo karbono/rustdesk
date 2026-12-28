@@ -34,6 +34,8 @@ class BrandingPatchTests(unittest.TestCase):
                 rels.append(str(src.relative_to(brand_files)))
         for rel in rels:
             sp = REPO / rel
+            if not sp.exists() and rel.startswith("res/msi/Package/Resources/"):
+                continue
             dp = dst / rel
             dp.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(sp, dp)
@@ -101,6 +103,11 @@ class BrandingPatchTests(unittest.TestCase):
                 (work / "flutter/assets/icon.svg").read_bytes(),
                 (REPO / ".github/custom/branding/files/flutter/assets/icon.svg").read_bytes(),
             )
+            for bmp in ("WixUIDialogBmp.bmp", "WixUIBannerBmp.bmp"):
+                self.assertEqual(
+                    (work / "res/msi/Package/Resources" / bmp).read_bytes(),
+                    (REPO / ".github/custom/branding/files/res/msi/Package/Resources" / bmp).read_bytes(),
+                )
 
 
 if __name__ == "__main__":

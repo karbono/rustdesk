@@ -187,7 +187,14 @@ def copy_icons():
             src = os.path.join(dirpath, name)
             rel = os.path.relpath(src, BRANDING_FILES)
             dst = os.path.join(ROOT, rel)
-            if not os.path.exists(dst):
+            rel_posix = rel.replace(os.sep, "/")
+            is_new_msi_bmp = rel_posix in (
+                "res/msi/Package/Resources/WixUIBannerBmp.bmp",
+                "res/msi/Package/Resources/WixUIDialogBmp.bmp",
+            )
+            if is_new_msi_bmp:
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+            elif not os.path.exists(dst):
                 sys.exit(f"ERROR: expected upstream icon missing: {rel}")
             shutil.copy2(src, dst)
             count += 1
