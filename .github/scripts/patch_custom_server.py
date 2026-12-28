@@ -85,3 +85,8 @@ for path, old, new in PATCHES:
         print(f"already patched {path}")
     else:
         sys.exit(f"ERROR: {old} not found in {path}: upstream changed, update patch_custom_server.py")
+
+# Apply Karbono Remoto visual branding (icons, palette, banner, visible labels).
+import subprocess
+branding_script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "patch_branding.py")
+subprocess.run([sys.executable, branding_script], check=True)
