@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <g transform="translate(88,88) scale(0.656)">
-    <g transform="translate(0, 6)">
-      <polygon points="184,232 320,114 374,114 374,154 226,282 184,282" fill="#60a5fa"/>
-      <rect x="128" y="114" width="66" height="284" rx="4" fill="#f1f5f9"/>
-      <polygon points="204,256 266,232 384,398 310,398" fill="#f1f5f9"/>
-    </g>
-    <circle cx="412" cy="96" r="24" fill="#86eed1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g transform="translate(256 256) scale(0.68) translate(-256 -256)">
+    <rect x="92" y="116" width="328" height="224" rx="28" fill="#14b8a6" fill-opacity="0.22" stroke="#f8fafc" stroke-width="26"/>
+    <path d="M214 340 L200 392 H312 L298 340 Z" fill="#f8fafc"/>
+    <rect x="166" y="384" width="180" height="24" rx="12" fill="#f8fafc"/>
+    <path d="M188 182 L276 228 L188 274 Z" fill="#34d399" stroke="#34d399" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M294 182 L338 228 L294 274" fill="none" stroke="#f8fafc" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="386" cy="146" r="14" fill="#34d399"/>
   </g>
 </svg>

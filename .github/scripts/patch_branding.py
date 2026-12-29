@@ -44,7 +44,7 @@ TEXT_PATCHES = [
     (
         "flutter/android/app/src/main/res/values/ic_launcher_background.xml",
         '<color name="ic_launcher_background">#ffffff</color>',
-        '<color name="ic_launcher_background">#0F172A</color>',
+        '<color name="ic_launcher_background">#091318</color>',
     ),
     (
         "flutter/android/app/src/main/res/values/colors.xml",

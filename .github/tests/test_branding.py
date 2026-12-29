@@ -92,7 +92,7 @@ class BrandingPatchTests(unittest.TestCase):
             self.assertIn('android:label="RustDesk"', manifest)
 
             ic_bg = (work / "flutter/android/app/src/main/res/values/ic_launcher_background.xml").read_text(encoding="utf-8")
-            self.assertIn("#0F172A", ic_bg)
+            self.assertIn("#091318", ic_bg)
             self.assertNotIn("#ffffff", ic_bg.lower())
 
             colors_xml = (work / "flutter/android/app/src/main/res/values/colors.xml").read_text(encoding="utf-8")

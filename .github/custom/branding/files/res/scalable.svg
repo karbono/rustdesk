@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
   <defs>
-    <linearGradient id="kb-border" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#3b82f6"/>
-      <stop offset="100%" stop-color="#1d4ed8"/>
+    <radialGradient id="bg1" cx="35%" cy="25%" r="80%">
+      <stop offset="0%" stop-color="#0f2f2f"/>
+      <stop offset="100%" stop-color="#091318"/>
+    </radialGradient>
+    <linearGradient id="ring1" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#0d9488"/>
     </linearGradient>
-    <linearGradient id="kb-bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#111c33"/>
-      <stop offset="100%" stop-color="#0b1220"/>
+    <linearGradient id="scr1" x1="120" y1="120" x2="392" y2="310" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0f766e" stop-opacity="0.16"/>
     </linearGradient>
   </defs>
-  <rect x="8" y="8" width="496" height="496" rx="108" fill="url(#kb-border)"/>
-  <rect x="26" y="26" width="460" height="460" rx="92" fill="url(#kb-bg)"/>
-  <!-- K geometric mark matching Karbono identity -->
-  <g transform="translate(0, 6)">
-    <polygon points="184,232 320,114 374,114 374,154 226,282 184,282" fill="#60a5fa"/>
-    <rect x="128" y="114" width="66" height="284" rx="4" fill="#f1f5f9"/>
-    <polygon points="204,256 266,232 384,398 310,398" fill="#f1f5f9"/>
-  </g>
-  <!-- Mint remote-active badge cleanly separated at top-right -->
-  <circle cx="412" cy="96" r="24" fill="#86eed1"/>
-  <circle cx="412" cy="96" r="24" fill="none" stroke="#0f172a" stroke-width="6"/>
+  <rect x="12" y="12" width="488" height="488" rx="116" fill="url(#bg1)" stroke="url(#ring1)" stroke-width="16"/>
+  <rect x="92" y="116" width="328" height="224" rx="28" fill="url(#scr1)" stroke="#f8fafc" stroke-width="24"/>
+  <path d="M214 340 L200 392 H312 L298 340 Z" fill="#f8fafc"/>
+  <rect x="166" y="384" width="180" height="24" rx="12" fill="#f8fafc"/>
+  <path d="M188 182 L276 228 L188 274 Z" fill="#34d399" stroke="#34d399" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M294 182 L338 228 L294 274" fill="none" stroke="#f8fafc" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="386" cy="146" r="14" fill="#34d399"/>
 </svg>
