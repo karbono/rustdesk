@@ -40,6 +40,17 @@ TEXT_PATCHES = [
         '<String Id="AR_Comment" Value="RustDesk" />',
         '<String Id="AR_Comment" Value="RustDesk (Cliente oficial Karbono)" />',
     ),
+    # Android adaptive icon background + primary color (dark slate + cobalt)
+    (
+        "flutter/android/app/src/main/res/values/ic_launcher_background.xml",
+        '<color name="ic_launcher_background">#ffffff</color>',
+        '<color name="ic_launcher_background">#0F172A</color>',
+    ),
+    (
+        "flutter/android/app/src/main/res/values/colors.xml",
+        '<color name="primary">#FF0071FF</color>',
+        '<color name="primary">#FF1D4ED8</color>',
+    ),
     # Karbono palette in Flutter MyTheme (light + dark slate/cobalt/mint)
     (
         "flutter/lib/common.dart",

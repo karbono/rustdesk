@@ -20,6 +20,8 @@ class BrandingPatchTests(unittest.TestCase):
             "src/server.rs",
             "res/rustdesk.desktop",
             "flutter/android/app/src/main/AndroidManifest.xml",
+            "flutter/android/app/src/main/res/values/ic_launcher_background.xml",
+            "flutter/android/app/src/main/res/values/colors.xml",
             "flutter/windows/runner/Runner.rc",
             "res/msi/Package/Language/Package.en-us.wxl",
             "flutter/lib/common.dart",
@@ -88,6 +90,13 @@ class BrandingPatchTests(unittest.TestCase):
 
             manifest = (work / "flutter/android/app/src/main/AndroidManifest.xml").read_text(encoding="utf-8")
             self.assertIn('android:label="RustDesk"', manifest)
+
+            ic_bg = (work / "flutter/android/app/src/main/res/values/ic_launcher_background.xml").read_text(encoding="utf-8")
+            self.assertIn("#0F172A", ic_bg)
+            self.assertNotIn("#ffffff", ic_bg.lower())
+
+            colors_xml = (work / "flutter/android/app/src/main/res/values/colors.xml").read_text(encoding="utf-8")
+            self.assertIn("#FF1D4ED8", colors_xml)
 
             common = (work / "flutter/lib/common.dart").read_text(encoding="utf-8")
             self.assertIn("Color(0xFF1D4ED8)", common)
